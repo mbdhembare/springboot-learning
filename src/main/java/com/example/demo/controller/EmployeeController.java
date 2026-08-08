@@ -6,23 +6,39 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class EmployeeController {
 
-    @GetMapping("/employees")
-    public String getEmployees(){
-        return "List of Employees";
+    //@RequestParam
+    @GetMapping("/search")
+    public String searchEmployee(@RequestParam String name){
+        return "name of employee= " + name;
     }
 
-    @GetMapping("/employeeJson")
-    public Map<String, Object> getemployeeJson(){
+    //@PathVariable
+    @GetMapping("/employee/{id}")
+    public String getEmployeeById(@PathVariable int id){
+        return "employee Id= " + id;
 
-        Map<String, Object> emp=new HashMap<>();
-        emp.put("id", 1);
-        emp.put("name", "Monali");
-        emp.put("department", "Engneering");
+    }
 
-        return emp;
+    //Json Object
+    @GetMapping("/employee")
+    public Map<String, Object> getEmployee() {
+        Map<String, Object> employee = new HashMap<>();
+        employee.put("id", 1);
+        employee.put("name", "Monali");
+        employee.put("department", "Engineering");
+
+        return employee;
+    }
+
+    //multiple pararameter
+    @GetMapping("filter")
+    public String FilterEmployee(@RequestParam String name, @RequestParam String department){
+        return "employee details= "+"name:"+name+"department:"+department;
     }
 }
