@@ -2,8 +2,10 @@ package com.example.demo.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.example.demo.entity.Employee;
+import com.example.demo.service.EmployeeService;
+
+import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,6 +13,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class EmployeeController {
+
+    private final EmployeeService employeeService;
+
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
+    }
 
     //@RequestParam
     @GetMapping("/search")
@@ -20,20 +28,14 @@ public class EmployeeController {
 
     //@PathVariable
     @GetMapping("/employee/{id}")
-    public String getEmployeeById(@PathVariable int id){
-        return "employee Id= " + id;
+    public Employee getEmployeeById(@PathVariable int id){
+        return employeeService.getEmployeeById(id);
 
     }
 
-    //Json Object
-    @GetMapping("/employee")
-    public Map<String, Object> getEmployee() {
-        Map<String, Object> employee = new HashMap<>();
-        employee.put("id", 1);
-        employee.put("name", "Monali");
-        employee.put("department", "Engineering");
-
-        return employee;
+    @GetMapping("/getallemployees")
+    public List<Employee> getAllEmployee(){
+        return employeeService.getAllEmployees();
     }
 
     //multiple pararameter
