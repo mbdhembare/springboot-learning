@@ -7,5 +7,7 @@ import com.example.demo.entity.Employee;
 public interface EmployeeService {
     List<Employee> getAllEmployees();
     Employee getEmployeeById(int Id);
-
+    Employee creatEmployee(Employee employee);
+    Employee updatEmployee(int id, Employee employee);
+    void deletEmployee(int id);
 }

@@ -6,53 +6,51 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.Employee;
+import com.example.demo.repository.EmployeeRepository;
 
 @Service
 public class EmpoyeeServiceImpl implements EmployeeService{
 
-    private List<Employee> employees= new ArrayList<>();
-    
+    private final EmployeeRepository employeeRepository;
 
 
-    public EmpoyeeServiceImpl() {
-        employees.add(new Employee(
-            1,
-            "monali",
-            "mona@gmail.com",
-            "cse",
-            3000)
-        );
-        employees.add(new Employee(
-            2,
-            "sagar",
-            "sagar@gmail.com",
-            "mech",
-            8000)
-        );
-        employees.add(new Employee(
-            3,
-            "puja",
-            "puja@gmail.com",
-            "civil",
-            7000)
-        );
+    public EmpoyeeServiceImpl(EmployeeRepository employeeRepository){
+        this.employeeRepository=employeeRepository;
     }
-
+   
     @Override
     public List<Employee> getAllEmployees() {
-        return employees;
+        return employeeRepository.findAll();
     }
 
     @Override
     public Employee getEmployeeById(int Id) {
-        for (Employee employee : employees) {
-            if (employee.getId()==Id) {
-                return employee;
-                
-            }
-        }
+        return employeeRepository.findById(Id).orElse(null);
+    }
 
-        return null;
+    @Override
+    public Employee creatEmployee(Employee employee) {
+        return employeeRepository.save(employee);
+    }
+
+    @Override
+    public Employee updatEmployee(int id, Employee employee){
+        Employee existingEmployee=employeeRepository.findById(id).orElse(null);
+        if (existingEmployee==null){
+            return null;
+        }
+        existingEmployee.setDepartment(employee.getDepartment());
+        existingEmployee.setEmail(employee.getEmail());
+        existingEmployee.setName(employee.getName());
+        existingEmployee.setSalary(employee.getSalary());
+
+        return employeeRepository.save(existingEmployee);
+        
+    }
+
+    @Override
+    public void deletEmployee(int id) {
+         employeeRepository.deleteById(id);
     }
 
 }

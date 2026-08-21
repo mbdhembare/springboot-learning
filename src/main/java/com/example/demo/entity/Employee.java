@@ -1,8 +1,15 @@
 package com.example.demo.entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
+@Entity
 public class Employee {
-    private int id;
+    @Id
+    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    private Integer id;
     private String name;
     private String email;
     private String department;
@@ -12,14 +19,14 @@ public class Employee {
         
     }
     
-    public Employee(int id, String name, String email, String department, double salary) {
+    public Employee(Integer id, String name, String email, String department, double salary) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.department = department;
         this.salary = salary;
     }
-    public int getId() {
+    public Integer getId() {
         return id;
     }
     public void setId(int id) {
