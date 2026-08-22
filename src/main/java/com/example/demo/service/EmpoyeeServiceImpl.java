@@ -1,11 +1,11 @@
 package com.example.demo.service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.Employee;
+import com.example.demo.exception.EmployeeNotFoundException;
 import com.example.demo.repository.EmployeeRepository;
 
 @Service
@@ -25,7 +25,7 @@ public class EmpoyeeServiceImpl implements EmployeeService{
 
     @Override
     public Employee getEmployeeById(int Id) {
-        return employeeRepository.findById(Id).orElse(null);
+        return employeeRepository.findById(Id).orElseThrow(()->new EmployeeNotFoundException("Employee Not Found with id"+ Id));
     }
 
     @Override
@@ -37,7 +37,7 @@ public class EmpoyeeServiceImpl implements EmployeeService{
     public Employee updatEmployee(int id, Employee employee){
         Employee existingEmployee=employeeRepository.findById(id).orElse(null);
         if (existingEmployee==null){
-            return null;
+            throw new EmployeeNotFoundException("Employee not Found");
         }
         existingEmployee.setDepartment(employee.getDepartment());
         existingEmployee.setEmail(employee.getEmail());

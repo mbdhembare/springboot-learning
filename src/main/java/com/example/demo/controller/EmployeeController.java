@@ -7,6 +7,8 @@ import com.example.demo.service.EmployeeService;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,8 +36,10 @@ public class EmployeeController {
 
     //@PathVariable
     @GetMapping("/{id}")
-    public Employee getEmployeeById(@PathVariable int id){
-        return employeeService.getEmployeeById(id);
+    public ResponseEntity<Employee> getEmployeeById(@PathVariable int id){
+        Employee employee= employeeService.getEmployeeById(id);
+
+        return ResponseEntity.ok(employee);
 
     }
 
@@ -45,8 +49,9 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public Employee creatEmployee(@RequestBody Employee employee){
-        return employeeService.creatEmployee(employee);
+    public ResponseEntity<Employee> creatEmployee(@RequestBody Employee employee){
+        Employee savedEmployee= employeeService.creatEmployee(employee);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedEmployee);
     }
     //multiple pararameter
     @GetMapping("filter")
@@ -55,12 +60,19 @@ public class EmployeeController {
     }
 
     @PutMapping("/{id}")
-    public Employee updatEmployee(@PathVariable int id, @RequestBody Employee employee){
-        return employeeService.updatEmployee(id, employee);
+    public ResponseEntity<Employee> updateEmployee(
+            @PathVariable int id,
+            @RequestBody Employee employee) {
+
+        Employee updatedEmployee =
+                employeeService.updatEmployee(id, employee);
+
+        return ResponseEntity.ok(updatedEmployee);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteEmployee(@PathVariable int id){
+    public ResponseEntity<Void> deleteEmployee(@PathVariable int id){
         employeeService.deletEmployee(id);
+        return ResponseEntity.noContent().build();
     }
 }
